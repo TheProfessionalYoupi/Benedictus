@@ -15,7 +15,10 @@ Clear-Host
 # Variables générales
 $NAME = "BeneLauncher"
 $BUILD = "v1.0"
-$SOUND = "$PSScriptRoot\..\Content\BeneWelcome.mp3"
+
+# $SOUND = "$PSScriptRoot\..\Content\Ressources\BeneWelcome.mp3"
+$SOUND = "$PSScriptRoot\..\Content\IntroHub.mp3"
+$CHOIR = "$PSScriptRoot\..\Content\AngelsChoir.mp3"
 
 
 # Bannière
@@ -56,7 +59,8 @@ Write-Host @"
 
 "@
 Start-Sleep -Seconds 5
-if ($global:player) { $global:player.Stop(); $global:player.Close() }   # Stopper la lecture
+if ($global:player) { $global:player.Stop(); $global:player.Close() }      # Stopper la lecture
+if ($global:playerB) { $global:playerB.Stop(); $global:playerB.Close() }   # Stopper la lecture B
 Stop-Process -Id $PID -Force
 }
 
@@ -89,6 +93,7 @@ finally {
 Start-Sleep 1
 
 function Menu {
+if (-not $global:playerB) { Add-Type -AssemblyName PresentationCore; $global:playerB = New-Object System.Windows.Media.MediaPlayer }; $global:playerB.Open($CHOIR); $global:playerB.Play()
 Write-Host @"
 
 
@@ -103,15 +108,16 @@ Write-Host @"
 
             ♥ ───────────── ✧  Sois bénit et choisis  ✧ ───────────── ♥
 
-        +--------------------------------------------------------------+
-        |  [1] ♥ Benedictus    -   Le Saint-Editeur de Bénédictions    |
-        |                                                              |
-        |  [2] ✧ BeneQuizz     -   Le Quizz des saints d'esprit        |
-        |  [3] ♔ BeneRoulette  -   La roulette de l'infortune (wip)   |
-        |  [4] ♪ BeneHero       -   Les saints réflexes (wip)          |
-        |                                                              |
-        |  [0] ☼ Quitter       -   Parce que tu ne vaux rien           |
-        +--------------------------------------------------------------+
+        +------------------------------------------------------------------+
+        |  [1] ♥ Benedictus    -   Le Saint-Editeur de Bénédictions        |
+        |                                                                  |
+        |  [2] ✧ BeneQuizz     -   Le Quizz des saints d'esprit            |
+        |  [3] ♔ BeneRoulette  -   La roulette de l'infortune (wip)       |
+        |  [4] ✧ BeneSpace     -   Un Nyan-Cat face aux space-invaders     |
+        |  [5] ♪ BeneHero       -   Les saints réflexes (wip)              |
+        |                                                                  |
+        |  [0] ☼ Quitter       -   Parce que tu ne vaux rien               |
+        +------------------------------------------------------------------+
 
    Votre choix :
 "@
@@ -122,7 +128,8 @@ Write-Host @"
         '2' { BeneQUizz }
         # TODO: EXPLOITER LE SEND
         '3' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\POC_BeneRoulette.ps1`""; Send }
-        '4' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\POC_BeneHero.ps1`""; Send }
+        '4' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\NyanShooter.ps1`""; Send }
+        '5' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\POC_BeneHero.ps1`""; Send }
         default {
             Addios
         }
