@@ -295,5 +295,16 @@
       { "text": "165 grammes",  "correct": false },
       { "text": "235 grammes",  "correct": false }
     ]
+  },
+{
+    "id": "Mer Morte",
+    "prompt": "Les dauphins travaillent-ils pour les Américains ?",
+    "image": "MadDolphin.jpg",
+    "feedback": "Les US Navy les entraînent à l'echolocalisation depuis les années 60.",
+    "answers": [
+      { "text": "Oui !",  "correct": true },
+      { "text": "lol...",  "correct": false },
+      { "text": "N'imp !",  "correct": false }
+    ]
   }
 ]

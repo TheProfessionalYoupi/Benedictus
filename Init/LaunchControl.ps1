@@ -115,6 +115,7 @@ Write-Host @"
         |  [3] ♔ BeneRoulette  -   La roulette de l'infortune (wip)       |
         |  [4] ✧ BeneSpace     -   Un Nyan-Cat face aux space-invaders     |
         |  [5] ♪ BeneHero       -   Les saints réflexes (wip)              |
+        |  [6] ♔ BeneKaïra     -   Kaïra Simulator                        |
         |                                                                  |
         |  [0] ☼ Quitter       -   Parce que tu ne vaux rien               |
         +------------------------------------------------------------------+
@@ -130,6 +131,7 @@ Write-Host @"
         '3' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\POC_BeneRoulette.ps1`""; Send }
         '4' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\NyanShooter.ps1`""; Send }
         '5' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\POC_BeneHero.ps1`""; Send }
+        '6' { $Execute = "powershell.exe"; $Arg = '-WindowStyle', 'Hidden', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\..\Run\KairaSimulator.ps1`""; Send }
         default {
             Addios
         }
